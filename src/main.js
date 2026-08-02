@@ -5,6 +5,10 @@ import { initUuid } from './tools/uuid.js';
 import { initEpoch } from './tools/epoch.js';
 import { initDiff } from './tools/diff.js';
 import { initJwt } from './tools/jwt.js';
+import { initEncoder } from './tools/encoder.js';
+import { initMarkdown } from './tools/markdown.js';
+import { initImageResizer } from './tools/imageresizer.js';
+import { initScratchpad } from './tools/scratchpad.js';
 
 // Global Toast System
 window.showToast = function(message, type = 'success') {
@@ -69,6 +73,22 @@ const toolsInfo = {
   jwt: {
     title: 'JWT Parser & Debugger',
     desc: 'Decode, inspect claims, colorize, and verify JSON Web Tokens (JWT) client-side.'
+  },
+  encoder: {
+    title: 'Base64 & Encoder Converter',
+    desc: 'Encode and decode Base64 text/files, URL components, and HTML entities.'
+  },
+  markdown: {
+    title: 'Markdown Live Editor',
+    desc: 'Write Markdown with real-time preview, formatting shortcuts, word count, and HTML export.'
+  },
+  imageresizer: {
+    title: 'Image Resizer & Converter',
+    desc: 'Resize images, adjust quality, convert formats (PNG, JPEG, WebP), and optimize assets client-side.'
+  },
+  scratchpad: {
+    title: 'Dev Scratchpad & Notes',
+    desc: 'A quick, persistent local notepad for code snippets, scratch text, and dev notes.'
   }
 };
 
@@ -118,5 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initEpoch();
   initDiff();
   initJwt();
+  initEncoder();
+  initMarkdown();
+  initImageResizer();
+  initScratchpad();
 });
-
