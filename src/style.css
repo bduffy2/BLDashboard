@@ -1417,4 +1417,286 @@ textarea.monospace {
   .diff-editors textarea {
     min-height: 160px;
   }
+
+  .jwt-status-grid,
+  .jwt-decoded-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
+/* JWT Parser Tool Styles */
+.jwt-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jwt-input-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jwt-input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jwt-input-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.jwt-token-display-box {
+  background: rgba(10, 12, 22, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jwt-token-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jwt-token-display {
+  font-size: 13px;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.jwt-part-header {
+  color: #ec4899;
+  font-weight: 500;
+}
+
+.jwt-part-payload {
+  color: #a855f7;
+  font-weight: 500;
+}
+
+.jwt-part-sig {
+  color: #06b6d4;
+  font-weight: 500;
+}
+
+.jwt-part-dot {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.jwt-placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.jwt-error-text {
+  color: var(--error);
+  font-size: 13px;
+}
+
+.jwt-color-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-header .legend-dot { background: #ec4899; }
+.legend-header { color: #ec4899; }
+
+.legend-payload .legend-dot { background: #a855f7; }
+.legend-payload { color: #a855f7; }
+
+.legend-sig .legend-dot { background: #06b6d4; }
+.legend-sig { color: #06b6d4; }
+
+.jwt-status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.jwt-status-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jwt-status-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.jwt-status-badge-container {
+  display: flex;
+  align-items: center;
+}
+
+.jwt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.jwt-badge-valid {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.jwt-badge-invalid {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.jwt-badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.jwt-badge-neutral {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.jwt-verification-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jwt-secret-input-wrapper {
+  flex-grow: 1;
+  min-width: 180px;
+}
+
+.jwt-secret-input-wrapper input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: rgba(15, 18, 32, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+.jwt-secret-input-wrapper input:focus {
+  border-color: var(--accent-purple);
+  outline: none;
+}
+
+.jwt-decoded-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.jwt-json-output {
+  margin: 0;
+  padding: 16px;
+  color: #e2e8f0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.jwt-claims-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jwt-claim-item {
+  background: rgba(10, 12, 22, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jwt-claim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.jwt-claim-name {
+  font-weight: 600;
+  color: var(--accent-purple);
+}
+
+.jwt-claim-detail {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.jwt-claim-valid .jwt-claim-detail { color: #10b981; }
+.jwt-claim-expired .jwt-claim-detail { color: #ef4444; }
+.jwt-claim-warning .jwt-claim-detail { color: #f59e0b; }
+.jwt-claim-info .jwt-claim-detail { color: var(--text-secondary); }
+
+.jwt-claim-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.jwt-claim-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  padding: 12px 0;
+}
+
+.jwt-sig-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.jwt-sig-raw {
+  background: rgba(10, 12, 22, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #06b6d4;
+  font-size: 13px;
+  word-break: break-all;
+}
+
