@@ -78,6 +78,15 @@
                 <span>Text Diff</span>
               </button>
             </li>
+            <li class="nav-item" data-tool="jwt">
+              <button id="nav-jwt-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>JWT Parser</span>
+              </button>
+            </li>
           </ul>
         </nav>
         <div class="sidebar-footer">
@@ -425,6 +434,100 @@
               <div class="diff-unified-view" id="diff-unified-container" style="display: none;">
                 <!-- Grid rows will populate here dynamically -->
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. JWT Parser View -->
+        <section id="jwt-view" class="tool-view">
+          <div class="jwt-layout">
+            <!-- Token Input Card -->
+            <div class="card jwt-input-card">
+              <div class="jwt-input-header">
+                <h3>Encoded JWT Input</h3>
+                <div class="jwt-input-actions">
+                  <button class="btn btn-secondary" id="jwt-sample-btn" style="padding: 6px 12px; font-size: 12px; border-radius: 6px;">Load Sample</button>
+                  <button class="btn btn-secondary" id="jwt-clear-btn" style="padding: 6px 12px; font-size: 12px; border-radius: 6px;">Clear</button>
+                  <button class="btn btn-secondary" id="jwt-copy-token" style="padding: 6px 12px; font-size: 12px; border-radius: 6px;">Copy Token</button>
+                </div>
+              </div>
+              <div class="editor-wrapper" style="height: 110px;">
+                <textarea class="monospace" id="jwt-input" placeholder="Paste a JSON Web Token (Header.Payload.Signature) here..."></textarea>
+              </div>
+              
+              <!-- Colorized Token Display -->
+              <div class="jwt-token-display-box">
+                <span class="jwt-token-label">Token Breakdown:</span>
+                <div class="jwt-token-display monospace" id="jwt-token-display">
+                  <span class="jwt-placeholder">Paste a JWT above to parse...</span>
+                </div>
+                <div class="jwt-color-legend">
+                  <span class="legend-item legend-header"><span class="legend-dot"></span>Header</span>
+                  <span class="legend-item legend-payload"><span class="legend-dot"></span>Payload</span>
+                  <span class="legend-item legend-sig"><span class="legend-dot"></span>Signature</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Token Status & Claims Banner Grid -->
+            <div class="jwt-status-grid">
+              <!-- Token Validity / Expiration Status -->
+              <div class="card jwt-status-card">
+                <div class="jwt-status-title">Token Validity Status</div>
+                <div class="jwt-status-badge-container">
+                  <span class="jwt-badge jwt-badge-neutral" id="jwt-status-badge">No Token</span>
+                </div>
+              </div>
+
+              <!-- HMAC Signature Verification -->
+              <div class="card jwt-status-card">
+                <div class="jwt-status-title">HMAC Signature Verification</div>
+                <div class="jwt-verification-box">
+                  <div class="jwt-secret-input-wrapper">
+                    <input type="text" id="jwt-secret-input" placeholder="Enter HMAC secret key (e.g. secret)..." />
+                  </div>
+                  <span class="jwt-badge jwt-badge-neutral" id="jwt-sig-status">Unverified</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decoded Output Grid -->
+            <div class="jwt-decoded-grid">
+              <!-- Header Pane -->
+              <div class="editor-pane">
+                <div class="editor-pane-header">
+                  <span class="editor-title" style="color: #ec4899;">Decoded Header (Algorithm & Token Type)</span>
+                  <button class="btn btn-secondary" id="jwt-copy-header" style="padding: 6px 12px; font-size: 12px; border-radius: 6px;">Copy</button>
+                </div>
+                <div class="editor-wrapper" style="min-height: 240px;">
+                  <pre class="monospace jwt-json-output" id="jwt-header-output">Waiting for input...</pre>
+                </div>
+              </div>
+
+              <!-- Payload Pane -->
+              <div class="editor-pane">
+                <div class="editor-pane-header">
+                  <span class="editor-title" style="color: #a855f7;">Decoded Payload (Claims & Data)</span>
+                  <button class="btn btn-secondary" id="jwt-copy-payload" style="padding: 6px 12px; font-size: 12px; border-radius: 6px;">Copy</button>
+                </div>
+                <div class="editor-wrapper" style="min-height: 240px;">
+                  <pre class="monospace jwt-json-output" id="jwt-payload-output">Waiting for input...</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Standard Claims Breakdown Card -->
+            <div class="card jwt-claims-card">
+              <h3 style="font-size: 16px; margin-bottom: 16px;">Standard Claims Analysis</h3>
+              <div class="jwt-claims-container" id="jwt-claims-container">
+                <div class="jwt-claim-empty">No claims to display</div>
+              </div>
+            </div>
+
+            <!-- Signature Card -->
+            <div class="card jwt-sig-card">
+              <h3 style="font-size: 16px; margin-bottom: 12px; color: #06b6d4;">Encoded Signature</h3>
+              <div class="monospace jwt-sig-raw" id="jwt-signature-output">Waiting for input...</div>
             </div>
           </div>
         </section>

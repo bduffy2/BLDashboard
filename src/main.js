@@ -4,6 +4,7 @@ import { initFormatter } from './tools/formatter.js';
 import { initUuid } from './tools/uuid.js';
 import { initEpoch } from './tools/epoch.js';
 import { initDiff } from './tools/diff.js';
+import { initJwt } from './tools/jwt.js';
 
 // Global Toast System
 window.showToast = function(message, type = 'success') {
@@ -20,7 +21,7 @@ window.showToast = function(message, type = 'success') {
   } else if (type === 'error') {
     iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
   } else {
-    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="8"></line></svg>`;
   }
 
   toast.innerHTML = `
@@ -64,6 +65,10 @@ const toolsInfo = {
   diff: {
     title: 'Text Comparison Tool',
     desc: 'Compare two texts side-by-side or inline to find character-level differences.'
+  },
+  jwt: {
+    title: 'JWT Parser & Debugger',
+    desc: 'Decode, inspect claims, colorize, and verify JSON Web Tokens (JWT) client-side.'
   }
 };
 
@@ -112,4 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initUuid();
   initEpoch();
   initDiff();
+  initJwt();
 });
+
