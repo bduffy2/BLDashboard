@@ -87,6 +87,46 @@
                 <span>JWT Parser</span>
               </button>
             </li>
+            <li class="nav-item" data-tool="encoder">
+              <button id="nav-encoder-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 18l6-6-6-6"></path>
+                  <path d="M8 6l-6 6 6 6"></path>
+                </svg>
+                <span>Base64 / Encoders</span>
+              </button>
+            </li>
+            <li class="nav-item" data-tool="markdown">
+              <button id="nav-markdown-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>Markdown Editor</span>
+              </button>
+            </li>
+            <li class="nav-item" data-tool="imageresizer">
+              <button id="nav-imageresizer-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>Image Resizer</span>
+              </button>
+            </li>
+            <li class="nav-item" data-tool="scratchpad">
+              <button id="nav-scratchpad-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                <span>Dev Scratchpad</span>
+              </button>
+            </li>
           </ul>
         </nav>
         <div class="sidebar-footer">
@@ -528,6 +568,368 @@
             <div class="card jwt-sig-card">
               <h3 style="font-size: 16px; margin-bottom: 12px; color: #06b6d4;">Encoded Signature</h3>
               <div class="monospace jwt-sig-raw" id="jwt-signature-output">Waiting for input...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Base64 & Encoders View -->
+        <section id="encoder-view" class="tool-view">
+          <div class="tool-subtabs">
+            <button class="encoder-tab active" data-encoder-tab="b64text">Base64 Text</button>
+            <button class="encoder-tab" data-encoder-tab="b64file">Base64 File / Image</button>
+            <button class="encoder-tab" data-encoder-tab="url">URL Encoder</button>
+            <button class="encoder-tab" data-encoder-tab="html">HTML Entities</button>
+          </div>
+
+          <!-- Panel 1: Base64 Text -->
+          <div id="encoder-panel-b64text" class="encoder-panel active">
+            <div class="converter-grid">
+              <div class="card converter-card">
+                <div class="card-header-actions">
+                  <span class="card-title">Input Text</span>
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm" id="b64-input-copy">Copy</button>
+                    <button class="btn btn-secondary btn-sm" id="b64-text-clear">Clear</button>
+                  </div>
+                </div>
+                <textarea id="b64-text-input" class="monospace-textarea" placeholder="Enter text to encode or Base64 string to decode..."></textarea>
+                <div class="converter-controls">
+                  <div class="btn-group">
+                    <button class="btn btn-primary" id="b64-text-encode">Encode →</button>
+                    <button class="btn btn-secondary" id="b64-text-decode">← Decode</button>
+                    <button class="btn btn-secondary" id="b64-text-swap">⇄ Swap</button>
+                  </div>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="b64-text-live" checked> Auto-encode on input
+                  </label>
+                </div>
+              </div>
+
+              <div class="card converter-card">
+                <div class="card-header-actions">
+                  <span class="card-title">Output Result</span>
+                  <button class="btn btn-secondary btn-sm" id="b64-output-copy">Copy Result</button>
+                </div>
+                <textarea id="b64-text-output" class="monospace-textarea" readonly placeholder="Output will appear here..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Base64 File / Image -->
+          <div id="encoder-panel-b64file" class="encoder-panel">
+            <div class="card file-upload-card">
+              <div class="dropzone" id="b64-file-dropzone">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="dropzone-title">Drag & Drop any image or file here</p>
+                <p class="dropzone-subtitle">or click to browse files from your computer</p>
+                <input type="file" id="b64-file-picker" style="display: none;">
+              </div>
+            </div>
+
+            <div class="card b64-file-result-card" id="b64-file-result" style="display: none; margin-top: 20px;">
+              <div class="file-info-header">
+                <div class="file-meta">
+                  <span class="file-name" id="b64-file-name">filename.png</span>
+                  <span class="badge badge-info" id="b64-file-type">IMAGE</span>
+                  <span class="file-size" id="b64-file-size">120 KB</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="b64-download-file">Download Original</button>
+              </div>
+
+              <div class="file-preview-layout">
+                <div class="file-img-container">
+                  <img id="b64-file-img" alt="File Preview" style="display: none; max-height: 200px; border-radius: 8px;">
+                </div>
+                <div class="file-data-containers">
+                  <div class="data-group">
+                    <div class="data-group-header">
+                      <label>Data URL (Ready for HTML/CSS)</label>
+                      <button class="btn btn-secondary btn-sm" id="b64-copy-data-url">Copy Data URL</button>
+                    </div>
+                    <textarea id="b64-data-url" class="monospace-textarea" readonly rows="3"></textarea>
+                  </div>
+                  <div class="data-group" style="margin-top: 14px;">
+                    <div class="data-group-header">
+                      <label>Raw Base64 String</label>
+                      <button class="btn btn-secondary btn-sm" id="b64-copy-raw">Copy Raw Base64</button>
+                    </div>
+                    <textarea id="b64-raw-data" class="monospace-textarea" readonly rows="3"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: URL Encoder -->
+          <div id="encoder-panel-url" class="encoder-panel">
+            <div class="converter-grid">
+              <div class="card converter-card">
+                <div class="card-header-actions">
+                  <span class="card-title">URL String</span>
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm" id="url-input-copy">Copy</button>
+                    <button class="btn btn-secondary btn-sm" id="url-clear">Clear</button>
+                  </div>
+                </div>
+                <textarea id="url-input" class="monospace-textarea" placeholder="Enter URL or parameter string (e.g. https://example.com?query=hello world&category=dev)..."></textarea>
+                <div class="converter-controls">
+                  <div class="btn-group">
+                    <button class="btn btn-primary" id="url-encode">Encode →</button>
+                    <button class="btn btn-secondary" id="url-decode">← Decode</button>
+                    <button class="btn btn-secondary" id="url-swap">⇄ Swap</button>
+                  </div>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="url-live" checked> Live Encode
+                  </label>
+                </div>
+              </div>
+
+              <div class="card converter-card">
+                <div class="card-header-actions">
+                  <span class="card-title">Encoded / Decoded Result</span>
+                  <button class="btn btn-secondary btn-sm" id="url-output-copy">Copy Result</button>
+                </div>
+                <textarea id="url-output" class="monospace-textarea" readonly placeholder="Output will appear here..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: HTML Entities -->
+          <div id="encoder-panel-html" class="encoder-panel">
+            <div class="converter-grid">
+              <div class="card converter-card">
+                <div class="card-header-actions">
+                  <span class="card-title">HTML Content</span>
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm" id="html-input-copy">Copy</button>
+                    <button class="btn btn-secondary btn-sm" id="html-clear">Clear</button>
+                  </div>
+                </div>
+                <textarea id="html-input" class="monospace-textarea" placeholder="Enter HTML markup or entity string (e.g. <div class='card'>Hello & Welcome</div>)..."></textarea>
+                <div class="converter-controls">
+                  <div class="btn-group">
+                    <button class="btn btn-primary" id="html-encode">Encode →</button>
+                    <button class="btn btn-secondary" id="html-decode">← Decode</button>
+                    <button class="btn btn-secondary" id="html-swap">⇄ Swap</button>
+                  </div>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="html-live" checked> Live Encode
+                  </label>
+                </div>
+              </div>
+
+              <div class="card converter-card">
+                <div class="card-header-actions">
+                  <span class="card-title">Output Result</span>
+                  <button class="btn btn-secondary btn-sm" id="html-output-copy">Copy Result</button>
+                </div>
+                <textarea id="html-output" class="monospace-textarea" readonly placeholder="Output will appear here..."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Markdown Live Editor View -->
+        <section id="markdown-view" class="tool-view">
+          <div class="md-toolbar card">
+            <div class="md-toolbar-group">
+              <button class="btn btn-icon-tool" id="md-btn-bold" title="Bold (**text**)"><b>B</b></button>
+              <button class="btn btn-icon-tool" id="md-btn-italic" title="Italic (*text*)"><i>I</i></button>
+              <button class="btn btn-icon-tool" id="md-btn-heading" title="Heading (###)">H3</button>
+              <button class="btn btn-icon-tool" id="md-btn-link" title="Link ([text](url))">🔗</button>
+              <button class="btn btn-icon-tool" id="md-btn-code" title="Inline Code (`code`)">&lt;/&gt;</button>
+              <button class="btn btn-icon-tool" id="md-btn-codeblock" title="Code Block (```)">CodeBlock</button>
+              <button class="btn btn-icon-tool" id="md-btn-quote" title="Blockquote (>)">“”</button>
+              <button class="btn btn-icon-tool" id="md-btn-list" title="Unordered List (- )">• List</button>
+              <button class="btn btn-icon-tool" id="md-btn-task" title="Task List (- [ ])">☑ Task</button>
+              <button class="btn btn-icon-tool" id="md-btn-table" title="Insert Table">📊 Table</button>
+              <button class="btn btn-icon-tool" id="md-btn-hr" title="Divider (---)">— HR</button>
+            </div>
+
+            <div class="md-toolbar-right">
+              <select id="md-template-select" class="form-select-sm">
+                <option value="readme">Template: README.md</option>
+                <option value="api">Template: API Spec</option>
+                <option value="releasenotes">Template: Release Notes</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" id="md-copy-md">Copy MD</button>
+              <button class="btn btn-secondary btn-sm" id="md-copy-html">Copy HTML</button>
+              <button class="btn btn-primary btn-sm" id="md-download-md">Download .md</button>
+            </div>
+          </div>
+
+          <div class="md-workspace">
+            <div class="card md-pane">
+              <div class="md-pane-header">
+                <span>Markdown Input</span>
+                <div class="md-stats-bar">
+                  <span id="md-stat-words">0 words</span> •
+                  <span id="md-stat-chars">0 chars</span> •
+                  <span id="md-stat-lines">0 lines</span> •
+                  <span id="md-stat-readtime">0 min read</span>
+                </div>
+              </div>
+              <textarea id="md-editor" class="md-editor-textarea" placeholder="Type Markdown here..."></textarea>
+            </div>
+
+            <div class="card md-pane">
+              <div class="md-pane-header">
+                <span>Live Preview</span>
+                <span class="badge badge-info">HTML Rendered</span>
+              </div>
+              <div id="md-preview" class="md-preview-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Image Resizer & Converter View -->
+        <section id="imageresizer-view" class="tool-view">
+          <div class="card file-upload-card">
+            <div class="dropzone" id="img-dropzone">
+              <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <p class="dropzone-title">Upload an Image to Resize & Convert</p>
+              <p class="dropzone-subtitle">Supports PNG, JPEG, WebP, GIF, SVG, BMP</p>
+              <input type="file" id="img-file-picker" accept="image/*" style="display: none;">
+            </div>
+          </div>
+
+          <div class="img-workspace" id="img-workspace" style="display: none; margin-top: 24px;">
+            <div class="card img-control-card">
+              <h3 class="card-title" style="margin-bottom: 16px;">Original Image & Controls</h3>
+              
+              <div class="img-orig-info">
+                <img id="img-orig-preview" alt="Original Thumbnail">
+                <div class="img-orig-meta">
+                  <div class="img-meta-title" id="img-orig-name">image.png</div>
+                  <div class="img-meta-tags">
+                    <span class="badge badge-info" id="img-orig-type">PNG</span>
+                    <span class="badge badge-neutral" id="img-orig-dimensions">1920 × 1080 px</span>
+                    <span class="badge badge-neutral" id="img-orig-size">1.2 MB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="img-settings-grid">
+                <div class="form-group">
+                  <label>Width (px)</label>
+                  <input type="number" id="img-width" class="form-input" min="1">
+                </div>
+
+                <div class="form-group">
+                  <label>Height (px)</label>
+                  <input type="number" id="img-height" class="form-input" min="1">
+                </div>
+
+                <div class="form-group-checkbox">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="img-aspect-lock" checked> Lock Aspect Ratio
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label>Target Format</label>
+                  <select id="img-format" class="form-select">
+                    <option value="image/png">PNG (Lossless)</option>
+                    <option value="image/jpeg">JPEG (High Compression)</option>
+                    <option value="image/webp" selected>WebP (Modern Web Format)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="img-quality-group">
+                  <div class="label-val-row">
+                    <label>Quality</label>
+                    <span id="img-quality-val">90%</span>
+                  </div>
+                  <input type="range" id="img-quality" min="10" max="100" value="90" class="form-range">
+                </div>
+              </div>
+
+              <div class="img-presets">
+                <span class="presets-label">Quick Presets:</span>
+                <div class="presets-buttons">
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-scale="0.25">25%</button>
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-scale="0.5">50%</button>
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-scale="0.75">75%</button>
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-scale="1.0">100%</button>
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-width="32" data-height="32">Favicon (32x32)</button>
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-width="128" data-height="128">Avatar (128x128)</button>
+                  <button class="btn btn-secondary btn-sm img-preset-btn" data-width="1200" data-height="630">Social (1200x630)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card img-result-card">
+              <div class="card-header-actions">
+                <h3 class="card-title">Resized Result</h3>
+                <div class="result-badges">
+                  <span class="badge badge-info" id="img-out-dimensions">0 × 0 px</span>
+                  <span class="badge badge-neutral" id="img-out-size">0 KB</span>
+                  <span class="badge badge-success" id="img-out-saved">0% Saved</span>
+                </div>
+              </div>
+
+              <div class="img-out-preview-wrapper">
+                <img id="img-out-preview" alt="Resized Result Preview">
+              </div>
+
+              <button class="btn btn-primary btn-lg" id="img-download" style="margin-top: 16px; width: 100%;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resized Image
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Dev Scratchpad & Notes View -->
+        <section id="scratchpad-view" class="tool-view">
+          <div class="scratchpad-layout">
+            <div class="card sp-sidebar">
+              <div class="sp-sidebar-header">
+                <input type="text" id="sp-search-input" placeholder="Search notes..." class="form-input-sm">
+                <button class="btn btn-primary btn-sm" id="sp-btn-new">+ New</button>
+              </div>
+              <div class="sp-notes-list" id="sp-notes-list"></div>
+            </div>
+
+            <div class="card sp-main-pane">
+              <div class="sp-editor-header">
+                <input type="text" id="sp-note-title" placeholder="Note Title..." class="sp-title-input">
+                <div class="sp-actions-bar">
+                  <select id="sp-note-syntax" class="form-select-sm">
+                    <option value="markdown">Markdown</option>
+                    <option value="plaintext">Plain Text</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="json">JSON</option>
+                    <option value="html">HTML / CSS</option>
+                    <option value="sql">SQL</option>
+                    <option value="bash">Bash / Shell</option>
+                  </select>
+                  <button class="btn btn-secondary btn-sm" id="sp-btn-pin" title="Pin Note">📌 Pin</button>
+                  <button class="btn btn-secondary btn-sm" id="sp-btn-copy" title="Copy Note">Copy</button>
+                  <button class="btn btn-secondary btn-sm" id="sp-btn-download" title="Download File">Download</button>
+                  <button class="btn btn-danger btn-sm" id="sp-btn-delete" title="Delete Note">Delete</button>
+                </div>
+              </div>
+
+              <textarea id="sp-note-body" class="sp-editor-textarea" placeholder="Start typing your note or paste code here..."></textarea>
+
+              <div class="sp-editor-footer">
+                <span id="sp-stat-words">0 words</span> •
+                <span id="sp-stat-lines">0 lines</span> •
+                <span id="sp-stat-updated">Saved just now</span>
+              </div>
             </div>
           </div>
         </section>
